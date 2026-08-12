@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amplitude Wave × Itaú Unibanco</title>
+<style>
+/* ── RESET ── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  background: #e5e5e5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 0 64px;
+}
+
+/* ── PAGE ── */
+.page {
+  width: 850px;
+  background: #fff;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  position: relative;
+}
+
+/* ── PRINT ── */
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  @page { size: 850px 1125px; margin: 0; }
+  html, body { background: #fff !important; padding: 0 !important; margin: 0 !important; display: block !important; width: 850px !important; }
+  .page { width: 850px !important; box-shadow: none !important; page-break-inside: avoid; }
+  .toolbar { display: none !important; }
+  [contenteditable] { background: none !important; box-shadow: none !important; outline: none !important; }
+  .upload-overlay, .img-overlay, .logo-slot-overlay { display: none !important; }
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(150deg, #0a0a1a 0%, #0e1020 50%, #100e30 100%);
+  padding: 22px 40px 40px;
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;
+}
+
+/* Logo bar */
+.logo-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 26px;
+  position: relative;
+  z-index: 3;
+}
+.logo-upload-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.logo-upload-wrap:hover .upload-overlay { opacity: 1; }
+.upload-overlay {
+  position: absolute;
+  inset: -4px;
+  background: rgba(92,107,192,0.25);
+  border: 1.5px dashed rgba(255,255,255,0.5);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+  z-index: 10;
+}
+.upload-overlay span {
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(0,0,0,0.5);
+  padding: 3px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Amplitude logo */
+.amp-logo-img {
+  height: 26px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+.amp-logo-svg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.amp-logo-svg .circle {
+  width: 30px; height: 30px; flex-shrink: 0;
+  background: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.amp-logo-svg .circle svg { width: 18px; height: 18px; }
+.amp-logo-svg .wordmark {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+  line-height: 1;
+}
+
+.logo-divider {
+  color: rgba(255,255,255,0.35);
+  font-size: 18px;
+  font-weight: 300;
+  margin: 0 12px;
+  line-height: 1;
+  user-select: none;
+}
+
+.partner-logo-img {
+  height: 26px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+.partner-logo-placeholder {
+  color: rgba(255,255,255,0.55);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: 1.5px dashed rgba(255,255,255,0.3);
+  padding: 4px 10px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.partner-logo-placeholder svg { width: 14px; height: 14px; opacity: 0.7; }
+
+/* Header content */
+.header-content {
+  max-width: 500px;
+  position: relative;
+  z-index: 3;
+}
+.header h1 {
+  color: #fff;
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.6px;
+  margin-bottom: 14px;
+}
+.header-sub {
+  color: rgba(255,255,255,0.65);
+  font-size: 13.5px;
+  line-height: 1.6;
+  max-width: 430px;
+}
+
+/* 3D shapes */
+.shapes-wrap {
+  position: absolute;
+  top: 0; right: 0;
+  width: 380px; height: 245px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.shapes-wrap svg { width: 100%; height: 100%; }
+
+/* ── BODY ── */
+.body {
+  padding: 28px 40px 24px;
+  background: #fff;
+}
+
+/* Challenge row */
+.challenge-row {
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+.challenge-left { flex: 1.15; }
+.challenge-intro {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #111;
+  margin-bottom: 18px;
+}
+.challenge-sub {
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.challenge-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.challenge-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+.challenge-list li::before {
+  content: '●';
+  color: #111;
+  font-size: 10px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+/* Screenshot area */
+.challenge-right { flex: 0.85; }
+.screenshot-wrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #f0f2f8;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.screenshot-wrap:hover .img-overlay { opacity: 1; }
+.screenshot-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+.screenshot-placeholder {
+  width: 100%;
+  padding: 20px;
+}
+.mock-ui {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+  overflow: hidden;
+}
+.mock-topbar {
+  background: #f8f9fd;
+  padding: 8px 12px;
+  border-bottom: 1px solid #eef0f7;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.mock-dot { width: 8px; height: 8px; border-radius: 50%; }
+.mock-body { padding: 14px 12px; }
+.mock-tag-pill {
+  background: #e8f4fe;
+  color: #1565c0;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.mock-bars { display: flex; align-items: flex-end; gap: 4px; height: 60px; margin-bottom: 8px; }
+.mock-bar { flex: 1; border-radius: 2px 2px 0 0; }
+.mock-label { font-size: 8px; color: #888; }
+
+.img-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  border-radius: 8px;
+}
+.img-overlay-btn {
+  background: #fff;
+  color: #333;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+}
+.img-overlay-btn:hover { background: #f0f0f0; }
+.img-overlay-btn.danger { background: #fee; color: #c00; }
+.img-overlay-btn.danger:hover { background: #fcc; }
+
+/* Body copy */
+.body-copy {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #ebebeb;
+}
+
+/* Features */
+.features-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  text-align: center;
+  margin-bottom: 18px;
+  letter-spacing: -0.3px;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+.feature {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.feature-icon-wrap {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.feature-icon-wrap svg { width: 28px; height: 28px; }
+.feature-text {}
+.feature-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.feature-desc {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.55;
+}
+
+/* ── LOGO STRIP ── */
+.logo-strip {
+  background: #f5f6fa;
+  padding: 18px 40px 16px;
+  border-top: 1px solid #eee;
+}
+.logo-strip-label {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 18px;
+}
+.logos-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.logo-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.15s;
+  min-width: 60px;
+}
+.logo-slot:hover { background: rgba(0,0,0,0.04); }
+.logo-slot:hover .logo-slot-overlay { opacity: 1; }
+.logo-slot-img { height: 28px; width: auto; opacity: 0.35; filter: grayscale(100%); display: block; }
+.logo-slot-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ccc;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  font-style: italic;
+}
+.logo-slot-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(92,107,192,0.12);
+  border: 1px dashed rgba(92,107,192,0.4);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.logo-slot-overlay span { font-size: 9px; color: #5c6bc0; font-weight: 700; }
+
+/* ── FOOTER ── */
+.footer {
+  padding: 12px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee;
+  background: #fff;
+}
+.footer-copy { font-size: 10.5px; color: #bbb; }
+.ae-block { text-align: right; }
+.ae-name { font-size: 12.5px; font-weight: 700; color: #222; }
+.ae-title { font-size: 11px; color: #777; margin-top: 1px; }
+.ae-contact { font-size: 11px; color: #5c6bc0; margin-top: 2px; }
+
+/* ── WAVE CARD ── */
+.wave-scene {
+  background: linear-gradient(135deg, #8290f8 0%, #5b6cf5 45%, #4353e8 100%);
+  border-radius: 8px;
+  padding: 24px 20px;
+}
+.wave-card {
+  background: #f7f8fd;
+  border-radius: 14px;
+  padding: 16px 18px 14px;
+  box-shadow: 0 12px 32px rgba(15, 20, 80, 0.30);
+}
+.wave-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.wave-icon-tile {
+  width: 34px; height: 34px; flex-shrink: 0;
+  background: #dbe3fb; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+}
+.wave-icon-tile svg { width: 20px; height: 20px; }
+.wave-card-title { font-size: 14.5px; font-weight: 700; color: #101223; letter-spacing: -0.2px; flex: 1; }
+.wave-head-icons { display: flex; gap: 10px; align-items: center; }
+.wave-head-icons svg { width: 16px; height: 16px; }
+.wave-card-body { font-size: 11.5px; color: #333a52; line-height: 1.55; margin-bottom: 13px; }
+.wave-progress { height: 7px; background: #d4d7e2; border-radius: 5px; overflow: hidden; margin-bottom: 10px; }
+.wave-progress-fill { width: 74%; height: 100%; background: #5b6bf5; border-radius: 5px; }
+.wave-status { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+.wave-status-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #3d5bf5;
+  box-shadow: 0 0 0 3px rgba(61, 91, 245, 0.22); flex-shrink: 0;
+}
+.wave-status span[data-key] {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 9.5px; font-weight: 600; letter-spacing: 2px; color: #2b2f3d;
+}
+.wave-card-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid #e4e6ef; padding-top: 9px;
+}
+.wave-card-foot span { font-size: 10.5px; color: #8b90a3; }
+.wave-avatar { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #c8cdf0, #7d89ee); }
+.wave-caption { font-size: 9px; color: #999; text-align: center; margin-top: 8px; }
+
+/* ── EDIT UI ── */
+[contenteditable] { outline: none; cursor: text; }
+[contenteditable]:hover { background: rgba(92,107,192,0.06); border-radius: 2px; }
+[contenteditable]:focus { background: rgba(92,107,192,0.09); border-radius: 2px; box-shadow: 0 0 0 2px rgba(92,107,192,0.35); }
+
+/* Toolbar */
+.toolbar {
+  position: fixed;
+  top: 16px; left: 50%; transform: translateX(-50%);
+  background: #1a1040;
+  color: rgba(255,255,255,0.9);
+  display: flex; align-items: center; gap: 0;
+  border-radius: 24px;
+  padding: 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  z-index: 9999;
+  font-size: 12px;
+  overflow: hidden;
+}
+.toolbar-item {
+  padding: 9px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 6px;
+  transition: background 0.12s;
+  border: none; background: none; color: rgba(255,255,255,0.85);
+  font-size: 12px; font-family: inherit;
+}
+.toolbar-item:hover { background: rgba(255,255,255,0.1); }
+.toolbar-sep { width: 1px; background: rgba(255,255,255,0.15); height: 28px; }
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .toolbar { display: none !important; }
+  .page { box-shadow: none; }
+  [contenteditable] { background: none !important; box-shadow: none !important; }
+  .upload-overlay, .img-overlay, .logo-slot-overlay { display: none !important; }
+}
+
+/* ── ONE-PAGE FIT OVERRIDES ── */
+.header { min-height: 200px; padding-bottom: 32px; }
+.header h1 { font-size: 31px; }
+.body { padding: 22px 40px 18px; }
+.challenge-row { margin-bottom: 8px; }
+.body-copy { margin-bottom: 18px; padding-top: 12px; }
+.screenshot-placeholder { padding: 14px 20px 10px; }
+.wave-caption { margin-top: 6px; }
+.features-title { margin-bottom: 14px; }
+.wave-scene { padding: 16px 14px; }
+.wave-card { padding: 13px 15px 11px; }
+.wave-card-head { margin-bottom: 9px; }
+.wave-card-title { font-size: 13px; }
+.wave-card-body { font-size: 10.8px; margin-bottom: 10px; }
+.wave-status { margin-bottom: 9px; }
+.logo-strip { padding: 12px 40px 10px; }
+.footer { padding: 10px 40px; }
+.logo-strip-label { margin-bottom: 14px; }
+
+/* Hidden file inputs */
+input[type=file] { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Hidden file inputs -->
+
+
+
+
+
+
+
+
+
+
+
+<!-- Hidden file inputs for image uploads -->
+<input type="file" id="upload-amp-logo" accept="image/*">
+<input type="file" id="upload-partner-logo" accept="image/*">
+<input type="file" id="upload-screenshot" accept="image/*">
+<input type="file" id="upload-logo-0" accept="image/*">
+<input type="file" id="upload-logo-1" accept="image/*">
+<input type="file" id="upload-logo-2" accept="image/*">
+<input type="file" id="upload-logo-3" accept="image/*">
+<input type="file" id="upload-logo-4" accept="image/*">
+<input type="file" id="upload-logo-5" accept="image/*">
+<input type="file" id="upload-logo-6" accept="image/*">
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <span class="toolbar-item">✏️ Click any text to edit</span>
+  <div class="toolbar-sep"></div>
+  <span class="toolbar-item">🖼️ Hover images to replace</span>
+  <div class="toolbar-sep"></div>
+  <button class="toolbar-item" id="save-status" onclick="saveHTML()">💾 Save edits</button>
+  <div class="toolbar-sep"></div>
+  <button class="toolbar-item" onclick="printPDF()">🖨️ Save as PDF</button>
+  <div class="toolbar-sep"></div>
+  <button class="toolbar-item" onclick="resetEdits()" style="color:#ff9a9a">↺ Reset</button>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+
+    <!-- 3D shapes -->
+    <div class="shapes-wrap">
+      <svg viewBox="0 0 380 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Main big blue rect -->
+        <rect x="190" y="-55" width="155" height="155" rx="22" fill="url(#s1)" opacity="0.9" transform="rotate(18 190 -55)"></rect>
+        <!-- Teal rect behind -->
+        <rect x="270" y="20" width="130" height="130" rx="18" fill="url(#s2)" opacity="0.75" transform="rotate(-8 270 20)"></rect>
+        <!-- Small purple -->
+        <rect x="130" y="10" width="90" height="90" rx="14" fill="url(#s3)" opacity="0.55" transform="rotate(30 130 10)"></rect>
+        <!-- Dark blue large behind everything -->
+        <rect x="300" y="100" width="180" height="180" rx="28" fill="url(#s4)" opacity="0.25" transform="rotate(-15 300 100)"></rect>
+        <defs>
+          <linearGradient id="s1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#4f8ef7"></stop>
+            <stop offset="100%" stop-color="#2563eb"></stop>
+          </linearGradient>
+          <linearGradient id="s2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#06b6d4"></stop>
+            <stop offset="100%" stop-color="#0ea5e9"></stop>
+          </linearGradient>
+          <linearGradient id="s3" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7c3aed"></stop>
+            <stop offset="100%" stop-color="#6d28d9"></stop>
+          </linearGradient>
+          <linearGradient id="s4" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e40af"></stop>
+            <stop offset="100%" stop-color="#1e3a8a"></stop>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Logo bar -->
+    <div class="logo-bar">
+      <!-- Amplitude logo -->
+      <div class="logo-upload-wrap" title="Click to replace Amplitude logo" onclick="document.getElementById('upload-amp-logo').click()">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAwIDEwMDAiIHdpZHRoPSI1MDAwIiBoZWlnaHQ9IjEwMDAiPgoJPHN0eWxlPgoJCXRzcGFuIHsgd2hpdGUtc3BhY2U6cHJlIH0KCQkuc2hwMCB7IGZpbGw6IHdoaXRlIH0gCgk8L3N0eWxlPgoJPHBhdGggaWQ9IlBhdGggMSIgY2xhc3M9InNocDAiIGQ9Ik00MzguOTUgMjI4LjY0QzQzNi4xOSAyMjUgNDMzLjA1IDIyMy4wOSA0MjkuNTYgMjIzLjA5QzQyNi42OCAyMjMuMDkgNDI0LjA1IDIyNC4zOCA0MjIuMzYgMjI1LjQ2QzM5NS44NCAyNDYuMjkgMzU5LjU1IDMzNC41MyAzMjkuODEgNDUwLjhMMzU2LjE0IDQ1MS4xQzQwOC4xMyA0NTEuNjkgNDYxLjgyIDQ1Mi4zIDUxNC44OSA0NTMuMTJDNTAwLjkgMzk5Ljg2IDQ4Ny42OCAzNTQuMjEgNDc1LjU2IDMxNy4zNkM0NTcuODUgMjYzLjUgNDQ1Ljg4IDIzOS4zOSA0MzguOTUgMjI4LjY0WiIgLz4KCTxwYXRoIGlkPSJQYXRoIDIiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xhc3M9InNocDAiIGQ9Ik05OTUuOTkgNTAyLjQ3Qzk5NS45OSA3NzcuNSA3NzMuMDMgMTAwMC40NyA0OTcuOTkgMTAwMC40N0MyMjIuOTUgMTAwMC40NyAtMC4wMSA3NzcuNSAtMC4wMSA1MDIuNDdDLTAuMDEgMjI3LjQzIDIyMi45NSA0LjQ3IDQ5Ny45OSA0LjQ3Qzc3My4wMyA0LjQ3IDk5NS45OSAyMjcuNDMgOTk1Ljk5IDUwMi40N1pNODY1LjgxIDQ5MS4wOEM4NjUuODEgNDc4LjI5IDg1Ni44IDQ2Ny42MyA4NDQuNjYgNDY1LjJDODQ0LjU5IDQ2NS4xOSA4NDQuNTIgNDY1LjE3IDg0NC40NCA0NjUuMTVDODQ0LjMgNDY1LjEzIDg0NC4xNiA0NjUuMDggODQ0LjAyIDQ2NS4wNkw4NDMuNTMgNDY1LjAxQzg0Mi4yNCA0NjQuOCA4NDAuOTMgNDY0LjY3IDgzOS41OSA0NjQuNjVMODM2LjEgNDY0LjMyQzc1Mi42OSA0NTguMzUgNjY2Ljg4IDQ1NiA1ODYuMzggNDU0LjM5TDU4Ni4yMiA0NTMuOEM1NDcuMDQgMzA2Ljg0IDQ5OC4xIDE1Ni41OSA0MzIuMTEgMTU2LjU5QzM3MC42MiAxNTYuODcgMzE1LjE5IDI1NS41OSAyNjcuMzIgNDUwLjA3QzIzMy41IDQ0OS42NCAyMDIuNjcgNDQ5LjE3IDE3My42IDQ0OC42N0MxNzEuOTUgNDQ4LjY0IDE3MC40NyA0NDguNjMgMTY5LjE1IDQ0OC42M0MxNjIuOTUgNDQ4LjYzIDE1OS45MiA0NDguODkgMTU4LjQyIDQ0OS4wOUMxNDIuMDUgNDUxLjk5IDEzMC4xNyA0NjYuMjcgMTMwLjE3IDQ4My4wNkMxMzAuMTcgNTAwLjE4IDE0Mi45NSA1MTQuODYgMTU5LjYgNTE3LjI2TDE1OS45NCA1MTcuNjFMMjUxLjY0IDUxNy42MUMyNDMuMTMgNTU2LjUyIDIzNS42NyA1OTUgMjI5LjQ0IDYzMi4wN0wyMjYuNzEgNjQ4LjM5TDIyNi42OCA2NDkuMTdDMjI2Ljc0IDY2MS43NiAyMzcuMDMgNjcyIDI0OS42MSA2NzJDMjU3LjU5IDY3MiAyNjQuODIgNjY3Ljg0IDI2OC45NSA2NjEuMzZMMjY5LjYgNjYxLjg4TDMxNC42OCA1MTcuNjFMNTMxLjgyIDUxNy42MUM1NDguNDEgNTgwLjI5IDU2NS42MiA2NDUuMDEgNTg4LjM2IDcwNS43NUM2MDAuNTIgNzM4LjIzIDYyOC45OSA4MTQuMyA2NzYuNTcgODE0LjY4TDY3Ny4xMSA4MTQuNjhDNzUwLjc1IDgxNC42OCA3NzkuNDUgNjk1LjczIDc5OC40NiA2MTYuOTlDODAyLjU0IDYwMC4wNSA4MDYuMDcgNTg1LjQyIDgwOS40IDU3NC42N0w4MTAuNzMgNTcwLjIzTDgxMC43MiA1NzAuMjNDODExLjA0IDU2OS4xOSA4MTEuMjEgNTY4LjA5IDgxMS4yMSA1NjYuOTRDODExLjIxIDU2MC42NCA4MDYuMSA1NTUuNTMgNzk5LjggNTU1LjUzQzc5NC45MSA1NTUuNTMgNzkwLjc1IDU1OC42IDc4OS4xMiA1NjIuOTJMNzg5LjEgNTYyLjkxTDc4Ny41IDU2Ny4zM0M3ODEuMjUgNTg0LjYzIDc3NS40NyA2MDAuOTkgNzcwLjM1IDYxNS40OUw3NjkuOTYgNjE2LjU4QzczOC4wOSA3MDYuODUgNzIzLjU0IDc0OC4wNSA2OTUuMDQgNzQ4LjA2TDY5NC4zNCA3NDguMDVMNjkzLjk0IDc0OC4xMUw2OTMuMjMgNzQ4LjA5QzY1Ni43NSA3NDguMDkgNjIyLjQgNTk5Ljc5IDYwOS40NyA1NDMuOTdDNjA3LjIzIDUzNC4zIDYwNS4xOCA1MjUuNDIgNjAzLjI5IDUxNy42MUw4MzkuMTggNTE3LjYxQzg0My42MSA1MTcuNjEgODQ3Ljc4IDUxNi41IDg1MS40NCA1MTQuNThDODUxLjQ3IDUxNC41NyA4NTEuNDkgNTE0LjU2IDg1MS41MSA1MTQuNTVDODUxLjg4IDUxNC4zNiA4NTIuMjMgNTE0LjE0IDg1Mi41OSA1MTMuOTNDODUyLjk5IDUxMy43IDg1My4zOCA1MTMuNDcgODUzLjc2IDUxMy4yMkM4NTMuOTUgNTEzLjEgODU0LjEzIDUxMi45NyA4NTQuMzEgNTEyLjg0Qzg1NC44OCA1MTIuNDUgODU1LjQzIDUxMi4wNCA4NTUuOTcgNTExLjZDODU2LjAxIDUxMS41NyA4NTYuMDQgNTExLjU0IDg1Ni4wOCA1MTEuNTFDODYyLjAyIDUwNi42NCA4NjUuODEgNDk5LjI2IDg2NS44MSA0OTEuMDhaTTEyNzIuMzUgNjI3LjA3TDEyMzIuODcgNzI0LjY0TDExMTguMTggNzI0LjY0TDEzMzYuNCAyMTUuMjFMMTQzNy42OSAyMTUuMjFMMTY1NS4xNiA3MjQuNjRMMTU0MS4yMSA3MjQuNjRMMTUwMS43NCA2MjcuMDdMMTI3Mi4zNSA2MjcuMDdaTTEzODYuMyAzNDQuMDVMMTMxMS44MiA1MjkuNUwxNDYyLjI3IDUyOS41TDEzODYuMyAzNDQuMDVaTTIzMDEuNjMgNTI4Ljc2TDIzMDEuNjMgNzI0LjY0TDIxOTguMTEgNzI0LjY0TDIxOTguMTEgNTM3LjdDMjE5OC4xMSA0ODEuMDkgMjE3MC41NSA0NTAuNTYgMjEyMi4xNCA0NTAuNTZDMjEwMC41NCA0NTAuNTYgMjA3Ni43MSA0NjAuMjQgMjA1NS4xMSA0OTAuMDNDMjA1Ni42IDUwMi42OSAyMDU4LjA5IDUxNS4zNSAyMDU4LjA5IDUyOC43NkwyMDU4LjA5IDcyNC42NEwxOTU0LjU2IDcyNC42NEwxOTU0LjU2IDUzNy43QzE5NTQuNTYgNDgxLjA5IDE5MjcuMDEgNDUwLjU2IDE4NzcuODUgNDUwLjU2QzE4NTcuNzQgNDUwLjU2IDE4MzUuNCA0NjIuNDcgMTgxNC41NSA0OTAuNzhMMTgxNC41NSA3MjQuNjRMMTcxMS4wMiA3MjQuNjRMMTcxMS4wMiAzNjcuODlMMTgxNC41NSAzNjcuODlMMTgxNC41NSAzODkuNDlDMTgzNi44OSAzNjguNjMgMTg2MC43MiAzNTYuNzIgMTkwMi40MyAzNTYuNzJDMTk0Ny44NiAzNTYuNzIgMTk4OC4wOCAzNzQuNTkgMjAxNi4zOCA0MDcuMzZDMjA1NC4zNyAzNzIuMzYgMjA5MC4xMSAzNTYuNzIgMjE0NS45NyAzNTYuNzJDMjIzMy4xMSAzNTYuNzIgMjMwMS42MyA0MjQuNDkgMjMwMS42MyA1MjguNzZaTTI3NTYuNjkgNTQ2LjYzQzI3NTYuNjkgNjUwLjE2IDI2NzcuNzUgNzMyLjA4IDI1NzkuNDMgNzMyLjA4QzI1MzkuMjIgNzMyLjA4IDI1MDUuNyA3MjEuNjYgMjQ3OC4xNCA3MDMuNzhMMjQ3OC4xNCA4OTYuNjhMMjM3NC42MiA4OTYuNjhMMjM3NC42MiAzNjcuODlMMjQ3OC4xNCAzNjcuODlMMjQ3OC4xNCAzODguNzRDMjUwNS43IDM3MC44NiAyNTM5LjIyIDM2MC40NCAyNTc5LjQzIDM2MC40NEMyNjc3Ljc1IDM2MC40NCAyNzU2LjY5IDQ0MS42MiAyNzU2LjY5IDU0Ni42M1pNMjY1NC42NiA1NDYuNjNDMjY1NC42NiA0OTMuNzUgMjYxNS45MyA0NDcuNTggMjU2Mi4zIDQ0Ny41OEMyNTMxLjc3IDQ0Ny41OCAyNTAxLjIzIDQ1OCAyNDc4LjE0IDQ4OS4yOUwyNDc4LjE0IDYwMy4yNEMyNTAxLjIzIDYzMy43NyAyNTMxLjc3IDY0NC4yIDI1NjIuMyA2NDQuMkMyNjE1LjkzIDY0NC4yIDI2NTQuNjYgNTk4Ljc3IDI2NTQuNjYgNTQ2LjYzWk0yOTE4LjMxIDcyNC42NEwyODE0Ljc4IDcyNC42NEwyODE0Ljc4IDE5NS44NEwyOTE4LjMxIDE5NS44NEwyOTE4LjMxIDcyNC42NFpNMzEyNi4wOSA3MjQuNjRMMzAyMi41NyA3MjQuNjRMMzAyMi41NyAzNjcuODlMMzEyNi4wOSAzNjcuODlMMzEyNi4wOSA3MjQuNjRaTTMwMTEuNCAyNDIuMDJDMzAxMS40IDIwNy4wMSAzMDM4Ljk1IDE4MC45NSAzMDczLjk2IDE4MC45NUMzMTA4LjIyIDE4MC45NSAzMTM1Ljc4IDIwNy4wMSAzMTM1Ljc4IDI0Mi4wMkMzMTM1Ljc4IDI3Ni4yOCAzMTA4LjIyIDMwMS42IDMwNzMuOTYgMzAxLjZDMzAzOC45NSAzMDEuNiAzMDExLjQgMjc2LjI4IDMwMTEuNCAyNDIuMDJaTTM1MDIuMiA3MTkuNDJDMzQ1OS4wMSA3MzIuODMgMzQzOS42NCA3MzUuODEgMzQwNi4xMyA3MzUuODFDMzMxOS43MyA3MzUuODEgMzI2My4xMyA2NzQuNzQgMzI2My4xMyA1ODIuMzhMMzI2My4xMyA0NTUuMDNMMzE4Ny45MSA0NTUuMDNMMzE4Ny45MSAzNjcuODlMMzI2My4xMyAzNjcuODlMMzI2My4xMyAyNDAuNTNMMzM2NS45MSAyNDAuNTNMMzM2NS45MSAzNjcuODlMMzQ5NC43NiAzNjcuODlMMzQ5NC43NiA0NTUuMDNMMzM2NS45MSA0NTUuMDNMMzM2NS45MSA1ODEuNjRDMzM2NS45MSA2MjEuODYgMzM5MC40OSA2NDAuNDggMzQyOC40NyA2NDAuNDhDMzQ0Ny44MyA2NDAuNDggMzQ2OC42OSA2MzYuMDEgMzQ4OC44IDYzMC44TDM1MDIuMiA3MTkuNDJaTTM5MTcuNzkgNzI0LjY0TDM4MTQuMjYgNzI0LjY0TDM4MTQuMjYgNjk5LjMxQzM3ODUuMjIgNzIyLjQgMzc1Mi40NCA3MzUuODEgMzcxMi4yMyA3MzUuODFDMzYxOC4zOCA3MzUuODEgMzU1NS44MiA2NjguMDMgMzU1NS44MiA1NjQuNTFMMzU1NS44MiAzNjcuODlMMzY1OS4zNSAzNjcuODlMMzY1OS4zNSA1NTQuODNDMzY1OS4zNSA2MTEuNDMgMzY4Ny42NSA2NDEuOTcgMzczNi4wNiA2NDEuOTdDMzc2Mi4xMyA2NDEuOTcgMzc5MC40MyA2MjYuMzMgMzgxNC4yNiA1OTcuMjhMMzgxNC4yNiAzNjcuODlMMzkxNy43OSAzNjcuODlMMzkxNy43OSA3MjQuNjRaTTQzNTcuMjEgNzI0LjY0TDQyNTMuNjkgNzI0LjY0TDQyNTMuNjkgNzAzLjc4QzQyMjYuMTMgNzIxLjY2IDQxOTIuNjIgNzMyLjA4IDQxNTIuNCA3MzIuMDhDNDA1NC4wOSA3MzIuMDggMzk3NC4zOSA2NTAuOSAzOTc0LjM5IDU0NS44OUMzOTc0LjM5IDQ0Mi4zNiA0MDU0LjA5IDM2MC40NCA0MTUyLjQgMzYwLjQ0QzQxOTIuNjIgMzYwLjQ0IDQyMjYuMTMgMzcwLjg2IDQyNTMuNjkgMzg4Ljc0TDQyNTMuNjkgMTk1Ljg0TDQzNTcuMjEgMTk1Ljg0TDQzNTcuMjEgNzI0LjY0Wk00MjUzLjY5IDYwMy4yNEw0MjUzLjY5IDQ4OS4yOUM0MjMwLjYgNDU4Ljc1IDQyMDAuMDYgNDQ4LjMyIDQxNjkuNTMgNDQ4LjMyQzQxMTUuMTYgNDQ4LjMyIDQwNzcuMTcgNDkzLjc1IDQwNzcuMTcgNTQ1Ljg5QzQwNzcuMTcgNTk4Ljc3IDQxMTUuMTYgNjQ0Ljk1IDQxNjkuNTMgNjQ0Ljk1QzQyMDAuMDYgNjQ0Ljk1IDQyMzAuNiA2MzQuNTIgNDI1My42OSA2MDMuMjRaTTQ3NzcuMjcgNTcyLjdMNDUxNC4zNiA1NzIuN0M0NTIyLjU1IDYxNC40MSA0NTUwLjExIDY0Ny4xOCA0NjA2LjcxIDY0Ny4xOEM0NjM1Ljc2IDY0Ny4xOCA0NjU1Ljg3IDYzOC4yNCA0NjY3LjA0IDYyMC4zN0w0Nzc1LjAzIDYyMC4zN0M0NzU1LjY3IDY4OC44OSA0Njg4LjY0IDczNS44MSA0NjA0LjQ4IDczNS44MUM0NDg5Ljc4IDczNS44MSA0NDEyLjMyIDY1My4xNCA0NDEyLjMyIDU0Ni42M0M0NDEyLjMyIDQzNi40MSA0NDg5LjA0IDM1Ni43MSA0NjAxLjUgMzU2LjcxQzQ3MDMuNTMgMzU2LjcxIDQ3NzkuNSA0MjguOTYgNDc3OS41IDUzOS4xOEM0Nzc5LjUgNTU0LjA4IDQ3NzguNzYgNTYyLjI3IDQ3NzcuMjcgNTcyLjdaTTQ1MTUuMSA1MTEuNjNMNDY3Ni43MiA1MTEuNjNDNDY3MC43NiA0NjYuOTQgNDY0My45NSA0NDIuMzYgNDYwMi4yNCA0NDIuMzZDNDU1Mi4zNCA0NDIuMzYgNDUyNC43OSA0NzEuNDEgNDUxNS4xIDUxMS42M1oiIC8+Cjwvc3ZnPg==" class="amp-logo-img" id="amp-logo-display" style="height:26px;width:auto">
+        
+      </div>
+
+      <span class="logo-divider">×</span>
+
+      <!-- Partner logo -->
+      <div class="logo-upload-wrap" id="partner-logo-wrap" title="Click to replace partner logo" onclick="document.getElementById('upload-partner-logo').click()">
+        <div id="partner-logo-display"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjUwMCIgaGVpZ2h0PSI1MDAiPjxwYXRoIGQ9Ik0yMTguNjc2IDEwLjU3NGMtMTMuNzk3LjMyOC0yMy45MTguODEzLTQyLjQ3MyAxLjk1Ny04LjU4Mi41MTItMTcuOTUgMS4yNjYtMjQuNTQ3IDEuOTI2LTEuNjU2LjE4LTUuMTIuNTEyLTcuNjguNzU0LTEwLjc1MyAxLjA1NS0yNi43MTggMy4wNy0zMy40MzMgNC4yMTUtMS40MTguMjQyLTMuNDk2LjU3NC00LjY2OC43NTQtMS4xNDUuMTUyLTMuMTk1LjUxMS00LjUyLjc1NC0xLjMyNC4yNDItMy41NTQuNjY0LTQuOTY4LjkwMi00Ljk3My44NDQtMTMuNDM0IDIuNTYyLTE4LjIyMyAzLjcwNy0xLjMyOC4zMzItMy43MDcuOTAyLTUuMjczIDEuMjY2LTEuNTY3LjM1OS0yLjk4LjY5MS0zLjE2LjcyMi04LjgyOSAyLjEwNi0xNy41OTQgNi4zNTYtMjQuMzQgMTEuODY3QzM4LjgyNCA0NC43MyAzMi45NTMgNTMuMzQ0IDMwIDYxLjg5OGMtLjQ4IDEuMzI1LS45NjUgMi42OC0xLjExMyAzLjAxMi0uNTEyIDEuMTQ1LTIuNzQyIDEwLjc4MS00LjM0IDE4LjY3Ni0uMjM4IDEuMzI0LS42NiAzLjI4MS0uOTAyIDQuMzY3LS4yNDMgMS4wODItLjU3IDIuOTgtLjc4MiA0LjIxNS0uMTgzIDEuMjM0LS40MjIgMi43NDItLjU3NCAzLjMxMi0uNDUzIDEuNzItMi4yODkgMTMuNDY1LTMuNDY1IDIxLjk4OS0xLjE0NCA4LjI1NC0xLjg5OCAxNC4yNS0yLjU1OCAyMC4zMzItLjMzMiAyLjk4LS42NjQgNS45MDItLjcyMyA2LjQ3Ni0uMDkuNTctLjM2MyAzLjQ5My0uNjMzIDYuNDc3LS4yNDIgMi45OC0uNjAxIDYuNjI1LS43ODUgOC4xMzMtLjYzMyA1LjUzOS0yLjIgMjkuNjY4LTIuOTggNDYuNjg3LS42MDIgMTIuNjE3LS45OTMgMzkuNjM3LS43ODIgNTQuMzY3LjIxMSAxOC4zNzIuNjYgMzQuNzkgMS4wODIgNDAuNTEyLjE1MyAyLjMxNy40NTMgNy4yLjYzMyAxMC44NDQuMTggMy42NDQuNDIyIDguMzEyLjU3NCAxMC4zOS42OTIgMTAuNDIyIDEuMjM1IDE3LjI1OCAxLjUwNCAxOS40MjYuMTUzIDEuMzI4LjUxMiA0Ljg1Mi43NTQgNy44MDEuMjQyIDIuOTUzLjYwMiA2LjQ3Ny43NTQgNy44MzIuMTggMS4zNTYuNTEyIDQuMjc3Ljc1IDYuNTA4Ljc1NCA3LjEzNyAxLjMyOCAxMS44MDUgMS44MDkgMTQuOTEuMjQyIDEuNjU2LjY2NCA0LjQ4OC45MDIgNi4zMjQuODc1IDYuNjI1IDEuODk4IDEzLjA3IDMuMDEyIDE4Ljk3Ny4yNDIgMS4zMjQuNjMzIDMuNTU1LjkwNiA0Ljk2OS41MTIgMy4wMTEgMS42ODcgOS4wMDcgMi41MzEgMTIuOCAyLjg5IDEzLjI4NiA0LjE1NiAxNy4yNTggNy41NTkgMjMuNzk3LjkzMyAxLjgwNSAyLjEzNyAzLjkxNCAyLjY4IDQuNjY4LjUxMS43NTQgMS4yNjUgMS44MzYgMS42NTYgMi40MSAxLjcxOCAyLjU1OSA2LjYyOSA3LjU1OSA5LjM0IDkuNDg5LjQ0OS4zMjggMS4zMjQuOTYgMS44OTQgMS40MTQuNjA2LjQ4IDEuMTc2Ljg0MyAxLjMyOC44NDMuMTIxIDAgLjQyMi4yMTEuNjYuNDU0IDEuMTc2IDEuMTQ0IDkuNDYxIDUuMDkgMTMuMDEyIDYuMTQ0LjY2NC4yMTEgMS40NzcuNDggMS44MDkuNjMzLjc4NS4zNiA1LjIxIDEuNDczIDEwLjU0MyAyLjY4IDIuMzIuNTQzIDQuNjk5IDEuMTEzIDUuMjcgMS4yNjUgMS4zODYuMzYgMTAuMTIgMi4xMDYgMTYuNzE4IDMuMzEzIDMuNzkzLjY5MSAxMS4xNzYgMS44NjcgMTUuODEyIDIuNTMxIDEuNzQ3LjIzOCAzLjk3Ny41NyA0Ljk3Ljc1IDMuNjQ0LjYzMyAxOC43MDYgMi4zODMgMjguMTYzIDMuMjg1IDMuNDAzLjMzMiA3LjU5LjcyMyA5LjMzNi45MDIgMi44MzIuMzAxIDUuNzIzLjU0MyAxOS41NzggMS41MzYgMi4wNzguMTUyIDYuODA5LjQyMiAxMC41NDMuNjA1IDMuNzM1LjE4IDguOTQ2LjQ1IDExLjU5OC42MDIgMjEuNDQ1IDEuMjM0IDgyLjc3IDEuMjM0IDEwMy45MTQgMCAyLjY1Mi0uMTggNy44NjMtLjQyMiAxMS41OTgtLjYwMiA2LjQxNC0uMyA4Ljc2NS0uNDUzIDE4LjgyNC0xLjIwNyAxMi44OS0uOTkyIDMxLjg0LTIuODMyIDM4LjI1NC0zLjczNCAxLjgzNi0uMjcgNS0uNjkyIDcuMDc4LS45NjUgNy42OC0uOTkyIDE4LjIyMy0yLjU5IDI0LjI0Ni0zLjcwMyA2LjU5OC0xLjIwNyAxNS4zMzItMi45NTMgMTYuNzE5LTMuMzEzLjU3LS4xNTIgMi45NDktLjcyMiA1LjI3LTEuMjY1IDUuMjEtMS4xNzYgOS43My0yLjMyIDEwLjU0Mi0yLjY4YTE3NC44IDE3NC44IDAgMCAxIDMuMDEyLTEuMDU1YzIuNDY5LS44MTIgMTAuNjY0LTQuNjk5IDExLjM1NS01LjM2My4yMTEtLjIxMS44MTMtLjY2IDEuMzI1LS45NjUgMi4zNTEtMS40NzMgMy40MzMtMi4zMTYgNS41NzQtNC4yNDYgMi40MS0yLjIgNS43NTQtNS44MTIgNi41NjYtNy4wNDcuMjctLjQyMi45OTMtMS40NDUgMS41OTQtMi4yNTguNjMzLS44NDMgMS4xNDUtMS41OTcgMS4xNDUtMS43MTggMC0uMTIyLjQ4NC0uOTY1IDEuMDU0LTEuODY4LjU3NS0uOTAyIDEuMjY2LTIuMjMgMS41NC0yLjk1My4zLS42OTEuNi0xLjQ0NS43MjItMS41OTMuNTctLjc1NCAyLjY4LTYuNzUgMy41ODItMTAuMTUzIDEuNDE4LTUuMjcgNC4wNjYtMTcuNzEgNS4wMzEtMjMuNTg2LjI0Mi0xLjUwNC41MTItMi45MTguNjAyLTMuMTYuMjczLS42NjQgMS45My0xMC45OTYgMy40MzMtMjEuNTM1LjMzMi0yLjMyLjY2NC00LjY0Ljc1NC01LjEyMS4yNDMtMS4zODcgMS4zMjUtMTAuNjMzIDEuODA5LTE1LjUxMi4yMzgtMi40MS41Ny01LjE4My43NS02LjE3Ni4xODQtLjk5Ni41MTItNC4yNDYuNzU0LTcuMjMuMjQyLTIuOTguNTc0LTYuNjU2LjcyMy04LjEzMy4xOC0xLjUwNC40NTMtNC45MzcuNjMyLTcuNjguMTgtMi43NDIuNDUzLTYuMTEzLjYwMi03LjUzLjE4My0xLjQxNS41MTItNi42MjYuNzU0LTExLjU5NS4yNzMtNC45NzIuNTc0LTExLjA4Ni43NTQtMTMuNTU0IDEuMzU1LTIxLjg5OSAxLjM1NS03OS4zNjggMC0xMDEuOTU3LS4xNTMtMi41NjMtLjQyMi03LjU5LS42MDItMTEuMTQ1LS4xODMtMy41NTUtLjQ1My04LjI1NC0uNjA1LTEwLjM5NC0uMTgtMi4xNjgtLjU3LTcuNS0uOTAzLTExLjg5NS0uMzMyLTQuMzk4LS42NjQtOC41MjctLjc1NC05LjE4Ny0uMDktLjY2NS0uMzU5LTMuNTg2LS42MDEtNi40NzctLjI0Mi0yLjg5LS41MTItNS42MDItLjYwMi02LjAyMy0uMDktLjQyMi0uNDIyLTMuMTk2LS43NTQtNi4xNzYtLjc4LTcuMi0xLjc0Ni0xNS4xNDktMS45NTctMTYuMDgyLS4wOS0uNDIyLS40MjItMi44MzItLjc1NC01LjMwNS0xLjQ3Ni0xMS4yNjItNC4yMTQtMjYuOTU3LTYuNTY2LTM3LjY0OC0uMzMyLTEuNTA4LS44NzEtMy45NDYtMS4yMDMtNS40MjItLjg0NC0zLjg1Ni0xLjg0LTcuNzQyLTIuMTY4LTguNDM0LS4xNTItLjMzMi0uNDIyLTEuMTQ0LS42MzMtMS44MDgtLjY2NC0yLjIyNy00LjAwOC05LjY2OC00Ljg1MS0xMC44NDQtLjEyMi0uMTgtMS4wODItMS41OTQtMi4xMS0zLjE2LTIuMTM3LTMuMjIzLTcuNjE3LTguOTQ2LTEwLjkwMi0xMS4zNTYtNi41MDQtNC43ODktMTMuNzM1LTguMDQzLTIzLjA3LTEwLjMzMmE0NDAuOTMyIDQ0MC45MzIgMCAwIDEtNC44Mi0xLjIwN2MtMS4xMTQtLjMyOC0zLjM0NS0uODEyLTguMTM0LTEuODA1YTM5Ni4zMTcgMzk2LjMxNyAwIDAgMS00LjA2Ni0uODc1Yy01LjgxMy0xLjQxNC0yNC43My00LjQ4OC0zNy4wNDctNi4wNTQtMi40NzMtLjMwMS00LjkxLS42MzMtNS40MjItLjc1LS45MDYtLjE4NC01LjI3My0uNjMzLTE0LjE1Ni0xLjUwOC0yLjQ3My0uMjQyLTUuODc1LS42MDItNy41MzEtLjc1NC0xLjY1Ni0uMTgtNC42NC0uNDUtNi42MjUtLjYzMy0xLjk4OS0uMTQ4LTUuMjQyLS40MjItNy4yMy0uNTctNi43NDctLjU3NC0yNS40ODEtMS42NTYtMzUuODQ0LTIuMTEtMjAuMDMyLS44NzQtNTcuMDItMS4xNDQtNzkuOTctLjU3Wk04NS45NjUgMjE0LjA5OGMuMTguMTQ4IDEuMDU1LjQyMiAxLjkyNi42MzIgMS42MjkuMzkxIDMuOTE4IDEuNDQ2IDUuNjMyIDIuNTkgMS4zNTYuOTAzIDQuNTUxIDQuMzM2IDUuMTggNS41NDMuMzA1LjYwMi42MzMgMS4xNDUuNzIzIDEuMjM1LjA5NC4wOS4zNjMuNjkxLjYwNSAxLjM1NS4yMTEuNjYuNDggMS4zNTYuNjMzIDEuNTA0LjM5LjU3NC44NDQgNC4xNTYuODQ0IDYuODA5IDAgMi41OS0uMzk1IDUuNjMyLS45MDYgNi43NDYtMS42MjUgMy43MzQtMi40MSA0Ljk2OC00LjQ1NyA3LjE0LTEuODk5IDEuOTU3LTIuNjggMi41NTktNS4yNyAzLjgyNS0yLjExIDEuMDU0LTMuNjE3IDEuNTk3LTQuODIgMS43MTQtLjk2NS4xMjEtMS44MDkuMzMyLTEuODk5LjQ1NC0uMjEuMzYzLTYuNzQ2LjM2My02Ljc0NiAwIDAtLjEyMi0uNzU0LS4zMzMtMS43MTktLjQ1NC0uOTMzLS4xMTctMi4xMDUtLjM5LTIuNjE3LS42MDFhMzAuOTk4IDMwLjk5OCAwIDAgMC0xLjk4OC0uODEzYy0uNTc0LS4yMS0xLjExNy0uNDUzLTEuMjA3LS41NDMtLjA5LS4xMi0uNTQzLS4zOS0xLjA1NS0uNjMyLTEuNzQ2LS44NzItNS4zNi00Ljg4LTYuNDE0LTcuMDc5LS41NzQtMS4xNzUtMS4xMTMtMi4zMi0xLjI2NS0yLjU1OC0xLjAyNC0yLjA1LTEuMjA0LTExLjM4Ny0uMjQzLTEzLjU1NS4yNzQtLjU3NC42NjQtMS41MzUuODc1LTIuMTEuMjExLS41Ny40NTMtMS4xMTMuNTQzLTEuMjAyLjA5LS4wOS40NS0uNjk2Ljc4Mi0xLjM1Ni41NzQtMS4xMTcgNC4xNTYtNC45NzIgNC42NjgtNC45NzIuMTIgMCAuMzk0LS4yMTEuNjA1LS40OC41Ny0uNjM0IDMuNDkyLTIuMDQ4IDUuMjctMi41Ljg0My0uMjEyIDEuNzc3LS41MTMgMi4xMDktLjY2NS4zMzItLjE0OCAxLjE0NC0uMyAxLjgwNS0uMzkgMS43NzctLjE4IDguMDE1LjA5IDguNDA2LjM2M1ptMzI4LjE5MSAyMC45OTJ2MTUuMjFoLTU4LjQzM3YtMjAuMzU5bDMuMjU0LS41MTVjNy4xOTktMS4xMTMgMTEuNjg3LTEuODY3IDExLjk1Ny0yLjA0Ny4xOC0uMTIxIDEuNjU2LS4zNiAzLjMxMi0uNTcgMS42NTYtLjIxMSAzLjE2NC0uNDg1IDMuMzEzLS42MDYuMTgzLS4xMTcgMS41OTctLjM5IDMuMTY0LS42MDEgMS41NjYtLjE4IDMuNjEzLS41NDMgNC41Mi0uNzgyLjkwMi0uMjEgMi44LS41NDMgNC4yMTQtLjcyMiAxLjQxOC0uMTg0IDIuODMyLS40NTMgMy4xNjQtLjU3NS4zMzItLjE0OCAxLjgzNi0uNDIxIDMuMzEzLS42MzIgMS41MDctLjE4IDMuMTkxLS40NSAzLjc2NS0uNjMzLjU3LS4xNDkgMi43NDItLjU3IDQuODItLjkwMyAyLjA3OS0uMzMyIDQuNzktLjc4IDYuMDI0LS45OTIgMS4yMzQtLjI0MiAyLjU1OS0uNDIyIDIuOTUtLjQ1M2wuNjYzLS4wMzFabS0yNDkuMzk4IDEzLjQzM3YxOC4wNDNoMzAuMTJ2MjYuODA5SDE2NC43M2wuMTE4IDI3LjkyMmMuMDkzIDMwLjA5LjAzIDI4LjYxMyAxLjY2IDMyLjMxNiAxLjIzNCAyLjg2NCA0LjcyNiA1Ljc4NSA3LjczOCA2LjUwOC41MTIuMTIxIDEuMDg2LjM2IDEuMzI4LjU0My41Ny40NSAxMi43Ny40NSAxMy4zMTMtLjAzMS4yMzgtLjE4IDEuMzI0LS40MjIgMi40NjgtLjU0M2wyLjAyLS4yMTF2MjYuNDE4bC0uODE2LjM2Yy0uNzUuMzMxLTQuMjE1Ljg3NC04Ljk3MyAxLjQ0NS02Ljc3Ny43ODUtMTkuMTI5Ljg3NS0xOS44NTIuMTItLjE4LS4xNDgtLjY2LS4yNjktMS4xMTMtLjI2OS0xLjE3NiAwLTYuMDU1LS45MDYtNi40MTgtMS4xNzYtLjE4LS4xMi0uOTkyLS40MjItMS44MzYtLjYwMS0uODEyLS4yMTEtMS42MjUtLjQ4NS0xLjgwOC0uNjAyLS4xNDktLjE1Mi0uODQtLjQyMi0xLjUwNC0uNjMzLS42NjQtLjIxLTEuMjY2LS40ODQtMS4zNTYtLjU3NC0uMDktLjA5LS42MzMtLjQyMi0xLjIwNy0uNzU0LTIuNS0xLjMyNC0zLjI1LTEuODA0LTQuNTc4LTIuOTIyLS43ODEtLjYzMi0xLjUwNC0xLjE3MS0xLjY1Ni0xLjE3MS0uMzAxLS4wMzItMi41OS0yLjUzMi00LjM5NS00LjgyLTEuMzg2LTEuNzc4LTMuNDM3LTUuMTgtNC4xMjktNi45My0uMjQyLS41Ny0uNTExLTEuMTE0LS42MDEtMS4yMDQtLjEyMS0uMDktLjQyMi0xLjAyMy0uNzIzLTIuMTA5LS4yNzMtMS4wODItLjYzMy0yLjIyNy0uNzg1LTIuNTU5LS4xNDgtLjMzMi0uNTEyLTEuNjg3LS43NS0zLjAxMWExNDQuMjg2IDE0NC4yODYgMCAwIDAtLjgxNi0zLjc2NmMtLjIxMS0uOTAyLS4zNi0xMS41MDgtLjQ1LTMxLjU2NmwtLjEyLTMwLjE4aC0xNy40NDJ2LTI2LjgwOWgxNy40NzN2LTMwLjM2M2wyLjA0Ni0uMjFjMS4xMTQtLjExOCAyLjE2OC0uMzI5IDIuMzItLjQ1LjE4LS4xMjEgMS42NTctLjM5IDMuMzEzLS42MDIgMS42NTYtLjIxIDMuMTY0LS41MTUgMy4zMTMtLjYzMi4xOC0uMTIxIDIuMDc4LS40NTQgNC4yMTgtLjcyMyAyLjE2OC0uMzA1IDQuMDY3LS42MzMgNC4yMTUtLjc1NC4xOC0uMTIxIDEuMTc2LS4zMzIgMi4yNTgtLjQyMmE0OS43MTkgNDkuNzE5IDAgMCAwIDQuMjE5LS42OTFjMy4yMjMtLjY2NCA4Ljg1NS0xLjU0IDkuMTI1LTEuMzg3LjEyMS4wNTkuMjEgOC4yNTQuMjEgMTguMTkxWm05OS44NTEgMTUuMThjNC4yMTUuMjQyIDguOTc3Ljc4NSA5LjMzNiAxLjA1NS4xOC4xMi45MDMuMzMyIDEuNjU3LjQyMiAxLjcxOC4yNzMgNS45MDYgMS41MDcgOC40MzMgMi41MyAyLjExLjg0NSA2LjgwOSAzLjE5MiA3LjUzMSAzLjc5OC4yNDMuMTguNzgyLjUzOSAxLjIwNC43MjIuNDIxLjIxMSAxLjc1IDEuMjYyIDIuOTIxIDIuMjkgMS4xNzYgMS4wNTQgMi4yNjIgMS45NTcgMi40MSAyLjAxNS40NTQuMjExIDUuODEzIDYuNzE5IDUuODEzIDcuMDc4IDAgLjA5LjI3NC41NzUuNjA2IDEuMDI0LjYzMi45MDYgMy4zMTIgNi4xMTcgMy4zMTIgNi40NDkgMCAuMTE3LjI0Mi43ODEuNTcgMS40NzMuMzAxLjY5NS42NjQgMS43NS43ODYgMi4zMi4xMi41NzQuMzMyIDEuMTc2LjQ0OSAxLjM1NS4xMi4xNTMuMzk0IDEuMTE0LjYwNSAyLjExLjE4Ljk5Mi40MjIgMi4wMi41MTIgMi4yNTguMTIxLjI0Mi4zOSAxLjUzNS42MzMgMi44NjMuMzYgMS45ODguNDQ5IDkuNDg4LjU3IDQyLjY4bC4xMjEgNDAuM2gtMzIuODZsLS4wMy0zLjU1NGMtLjAzMi0xLjkyNi0uMTIyLTQuNzI3LS4yNDMtNi4yMDRsLS4xOC0yLjcxLS44NzQgMS4yMDNjLTEuMzgzIDEuODQtNS45MzQgNi4xNzUtNy43MzkgNy4zNzktMy45NDkgMi41OTMtNSAzLjIyMi02LjA4NiAzLjU4Ni0uNjY0LjE4LTEuNTM1LjU0My0xLjk1Ny43OC0uNDUzLjIxMi0xLjU2Ni41NzUtMi40NzIuNzU1LS45MDMuMjEtMS44MDUuNDg0LTEuOTU3LjYwMS0xLjUzNSAxLjE0NS0yMC41MTIgMS4xMTctMjEuOTg5LS4wMjctLjE0OC0uMTIxLTEuMjM0LS4zOS0yLjQxLS42MDItMS4xNDQtLjIxLTIuNS0uNTQzLTMuMDExLS43ODUtLjQ4LS4yMS0xLjc3OC0uNzU0LTIuODI5LTEuMTc2YTQyLjQyIDQyLjQyIDAgMCAxLTMuNTU0LTEuNzQ2IDQ5Ljg2NiA0OS44NjYgMCAwIDAtMi40NDItMS40MTRjLTEuMjY1LS42OTUtMS42ODctMS4wODYtNS4xMi00LjUyLTMuNTI0LTMuNTIzLTMuOTc3LTQuMDAzLTMuOTc3LTQuMzM1IDAtLjEyMS0uMzkxLS43ODUtLjg0LTEuNDc3LS40ODUtLjY5MS0xLjE3Ni0xLjk1Ny0xLjU0LTIuNzczLS4zNTktLjg0LS44NDMtMS44MzYtMS4wNTQtMi4yNTgtLjIzOC0uNDIyLS41Ny0xLjUwNC0uNzgxLTIuNDEtLjIxMS0uOTAzLS40OC0xLjgwNS0uNjAyLTEuOTU3LS4zMzItLjQyMi0uOTA2LTQuNy0uOTA2LTYuNTY3IDAtLjg3LS4xNDgtMS43NDYtLjMyOC0xLjkyNS0uMzYzLS4zNjQtLjI3NC0xLjU2Ny42Ni04LjgyOS4xOC0xLjQxNC40NTMtMi43MS41NzQtMi44NTkuMTIxLS4xOC4zOS0uOTY1LjU3LTEuNzc3LjM5MS0xLjU2NyAxLjIwOC0zLjYxNCAyLjA1MS01LjE1My4yNy0uNTExLjYzLTEuMjAzLjgxMy0xLjU2Ni4xOC0uMzkuNDIyLS42OTEuNTctLjY5MS4xMjEgMCAuMjExLS4xOC4yMTEtLjM5MSAwLS4zMzIgMy4zMTMtNC42NCAzLjg4Ny01LjAzMS4xMi0uMDkuMzMyLS4zOS40MjItLjY5Mi4xMi0uMzMyLjQ4LS42MzIuODEyLS43MjIuMzMyLS4wOS42MDItLjI3NC42MDItLjM5NSAwLS4zIDUuMDYyLTQuMjc3IDYuNzc3LTUuMjcgMS4yMzQtLjc1MyA0LjAwOC0yLjE2NyA4LjA0My00LjA5Ny41NzQtLjMgNi4yMDMtMi4xMDYgOC42NzYtMi44LjkwMi0uMjcgMi42OC0uNjM0IDMuOTE0LS44MTMgMS4yMzQtLjIxMSAyLjQxLS40NTMgMi41NjItLjU3LjE4LS4xMjIgMS45ODUtLjM5NSA0LjA2Ny0uNTc1IDIuMDc4LS4xOCA0LjYzNy0uNDggNS43MjItLjYzMyA0LjI3OC0uNjMyIDE5LjMwNS0uNTExIDIwLjkwMy4xNTMuNTQzLjIzOC41Ny4xMi4zNi0yLjQ0Mi0uMTE4LTEuNDc2LS4zMjktMi43NDItLjQ1LTIuODMyLS4xNTItLjA5LS4zMzItLjY2LS40NTMtMS4yNjUtLjIxMS0xLjExNC0xLjM1Ni0zLjU1MS0yLjQzOC01LjIxMS0uNjk1LTEuMDUxLTMuNjE3LTQuMDY3LTMuOTQ5LTQuMDY3LS4xMTcgMC0uNjI5LS4zLTEuMTQ0LS42OTEtMS4zMjUtLjk2NS0zLjQ2MS0xLjkyNi00Ljc1OC0yLjE2OC0uNjMzLS4xMjEtMS4xNDUtLjMzMi0xLjE0NS0uNDUzIDAtMS4zMjQtMTkuNDU3LTEuNTM1LTI1LjMtLjIzOS0uNzU0LjE0OS0yLjUuNDgtMy45MTUuNzIzLTEuNDE4LjIzOC0yLjgzMi41Ny0zLjE2NC43MjMtLjMzMi4xNDgtMS40MTQuNDIyLTIuNDEuNjAxLS45OTIuMTgtMi4wNzguNDUzLTIuNDEuNjAyLS4zMzIuMTUyLTEuNTM1LjQ4NC0yLjY4Ljc1NC0xLjE0NC4yNy0yLjIzLjU3LTIuNDEuNzIyLS4xOC4xMjItLjk5Mi40MjItMS44MzYuNjMzLS44MTIuMjExLTEuNjU2LjUxMi0xLjgwOC42MzMtLjE4LjEyMS0uOTkzLjM5LTEuODA5LjYwMi0uODQuMTgtMi4wMTYuNjAxLTIuNjE3LjkwMi0uNjMzLjMzMi0xLjIwNy41NzQtMS4yOTcuNTc0LS4wOSAwLS4xNTItNi4yOTctLjE1Mi0xMy45NzYgMC0xMC44NzUuMDkzLTE0LjAzNi4zOTQtMTQuMjc4LjIxMS0uMTggMS4wNTUtLjQ4IDEuODY3LS42OTEuODQ0LS4xOCAxLjY1Ny0uNDUzIDEuODA1LS41NzQuMTg0LS4xMjEgMS4xNzYtLjQ4IDIuMjYyLS43NTQgMS4wODItLjMwMSAyLjEwNS0uNjMgMi4yNTgtLjc1LjE4LS4xNTMgMS4xMTMtLjM5NSAyLjA3OC0uNjAyLjk5Ni0uMjEgMi4wMi0uNDg0IDIuMjU4LS42MzMuMjczLS4xMiAxLjUwNy0uNDUzIDIuNzQyLS43MjJhNTguOTUgNTguOTUgMCAwIDAgMi44NjMtLjYzM2MuMzI4LS4wOTQgMi4wMTYtLjM2MyAzLjc2Mi0uNjA2IDEuNzUtLjIzOCAzLjU4Ni0uNTcgNC4wNjYtLjcyMiAxLjc1LS41NCAxNy41MzEtMS41MzUgMjEuMDg2LTEuMzI0Ljk5Mi4wNTggMy4xNjQuMTggNC44Mi4yN1pNOTguNDkyIDMyNi41MDh2NTkuOTM3SDYzLjI1NFYyNjYuNTY2aDM1LjIzOFptMjY2LjI2Ni0yMi41OTRjMCAzNS42NjQuMTUyIDQyLjU2My44NzUgNDMuNTI3LjE0OC4xNDkuMzMyLjc1LjQ1MyAxLjMyNS40MjIgMi4yNTcgMi4zNzkgNS41NDMgNC42MDUgNy43NyAxLjE3NiAxLjIwNiAyLjUgMi4yNiAyLjkyMiAyLjM3OC40NTMuMDk0Ljc4NS4yNzQuNzg1LjM5NSAwIC4xMTcgMS4wNTUuNTM5IDIuMzQ4Ljk2IDEuOTMuNjA2IDIuOTUzLjcyMyA1Ljk2NS43MjMgMi4xMSAwIDMuOTQ1LS4xNDggNC4zNjctLjMyOC4zOS0uMjEgMS4zMjQtLjUxMiAyLjA3OC0uNzIzLjc1NC0uMjEgMi4xMS0uODQzIDMuMDEyLTEuNDQ5IDEuNjg3LTEuMDgyIDQuODItMy45NzIgNC44Mi00LjQ1NyAwLS4xNDguNDIyLS44MTIuOTAzLTEuNDQ1LjUxMS0uNjY0LjkwNi0xLjMyNC45MDYtMS41MDQgMC0uMTg0LjI3LS44MTYuNTctMS40MTguMzMyLS42MDIuNjkyLTEuNjI1LjgxMy0yLjI1OC4wOS0uNjY0LjMtMS4zMjQuNDUzLTEuNDc2Ljc1NC0uOTY1Ljg3NS03LjA0Ny44NzUtNDIuMzh2LTM2Ljk4OGgzNS4yMzh2MTE5Ljg4SDQyMC4wNmMtMTMuMDQgMC0xNi43NzgtLjA5LTE2Ljk1Ny0uMzkxLS4xMjItLjE4LS4yNy0zLjA0My0uMzMyLTYuMzI1LS4wNi0zLjI1My0uMjExLTUuOTMzLS4zMjktNS45MzMtLjEyIDAtLjQ4NC4zNi0uODQzLjgxMi0xLjY4OCAyLjI5LTQuMzQgNC44OC04LjQ5NiA4LjMxMy0uNjAyLjQ4LTEuODM2IDEuMTQ0LTQuNTQ3IDIuNDY5LTEuMjM1LjYwMS0yLjU5IDEuMjk2LTMuMDEyIDEuNTA3LS40MjIuMjExLTEuNTY2LjU0My0yLjU2My43NTQtLjk5Mi4yMTEtMS44NjcuNDgtMS45NTcuNjAyLS4zLjQ1LTUuNjMyLjkwMi0xMC45MDIuOTAyLTUuMTggMC05LjM5OC0uMzYtMTAuNjMzLS44NzUtLjMzMi0uMTQ4LTEuNDc2LS41MTEtMi41NjItLjc4MS0xLjA4Mi0uMjctMi4wNzgtLjYzMy0yLjI1OC0uNzU0LS4xNDgtLjEyMS0uODcxLS40MjItMS41NjYtLjYzMy0uNzIzLS4xOC0xLjI5My0uNDQ5LTEuMjkzLS41NyAwLS4xMjEtLjU0My0uMzktMS4yMDctLjYwMi0uNjYtLjIxLTEuMjA0LS40ODQtMS4yMDQtLjYwNSAwLS4xMTctLjMzMi0uMzYtLjcyMi0uNTQtMi41OS0xLjE3NS04LjQ2NS02LjY4Ny0xMC45MzQtMTAuMjQxLTEuNTA4LTIuMTY4LTMuODI4LTYuNTA4LTQuMzA4LTguMTAyLS4xOC0uNjMzLS41NDMtMS41NjYtLjc1NC0yLjA1LS4yMTEtLjUxMi0uNTctMS41OTQtLjc1NC0yLjQxLS4xOC0uODQtLjQ1LTEuNzE2LS42MDItMi4wMTYtLjE0OC0uMjc0LS40MjItMS42ODgtLjYwMS0zLjE2NC0uMTgtMS40NDYtLjUxMi0yLjkyMi0uNjkyLTMuMjU0LS4yNzMtLjQ1LS4zOTQtMTEuMjA0LS40NTMtNDMuMzEzbC0uMDktNDIuNjhoMzUuMjdabTAgMCIgc3R5bGU9InN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6I0ZGNjIwMDtmaWxsLW9wYWNpdHk6MSIvPjxwYXRoIGQ9Ik0yNjAuNjkxIDMzMy4xNjRjLTEuNDcyLjE0OS0yLjk4LjM5LTMuMzEyLjU0LS4zMzIuMTgzLTEuNDE0LjQ1Mi0yLjQxLjY2My0uOTYxLjE4LTIuMjU4LjU0My0yLjg2LjgxMy00LjUyIDEuOTU3LTYuNzE4IDMuMjU0LTguMjIyIDQuODItMS40NDYgMS41MDgtMi44OTUgNC4zMDktMy4xMzMgNi4wNTUtLjA2My42MDEtLjI3NCAxLjM4Ni0uNDUzIDEuNzE1LS4zMzIuNjk1LS4yMTEgMi44MzIuMzMyIDUuNjMyLjYwMSAzLjA0MyAzLjAxMiA2Ljc1IDUuMTQ4IDcuODY0IDMuNzk3IDEuOTU3IDQuNTIgMi4yNTcgNi42MyAyLjU5IDMuNzkyLjU3IDExLjAyMy4yNDIgMTIuNTg5LS42MDIuMjctLjE1MiAxLjM4Ny0uNjY0IDIuNDY5LTEuMTQ1IDEuMDg2LS41MTEgMi41LTEuMzI4IDMuMTY0LTEuODQuNjY0LS41MTEgMS40MTQtMS4xMTMgMS42ODctMS4zMjQgMS43MTUtMS4yOTMgNC44OC02LjUzNSA1LjMwMS04LjcwMy4wOS0uNTQzLjMzMi0xLjE3Ni41MTItMS40MTguMjEtLjI3LjM2LTMuMDQzLjQyMi04LjAxMmwuMTItNy41OS0xLjYyOC0uMTc5Yy0yLjItLjI3My0xMy4wNC0uMTgtMTYuMzU2LjEyMVptMCAwIiBzdHlsZT0ic3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDojRkY2MjAwO2ZpbGwtb3BhY2l0eToxIi8+PC9zdmc+" class="partner-logo-img" alt="Itaú Unibanco" style="height:30px"></div>
+        
+      </div>
+    </div>
+
+    <!-- Headline -->
+    <div class="header-content">
+      <h1 contenteditable="true" data-key="headline">Meet Wave: Products That<br>Improve Themselves</h1>
+      <p contenteditable="true" class="header-sub" data-key="header-sub">An introduction for Itaú Unibanco. Amplitude Wave is the proactive product agent: it reads the signals across your digital experience, surfaces what is worth building, and measures what works.</p>
+    </div>
+
+  </div><!-- /header -->
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- Challenge row -->
+    <div class="challenge-row">
+
+      <div class="challenge-left">
+        <p contenteditable="true" class="challenge-intro" data-key="challenge-intro">The bottleneck in digital product building has moved. AI agents have collapsed the cost of writing code; knowing what to build next is now the hardest part.</p>
+        <p contenteditable="true" class="challenge-sub" data-key="challenge-sub">For teams shipping at Itaú's scale, that looks like:</p>
+        <ul class="challenge-list" id="challenge-list">
+          <li><span contenteditable="true" data-key="bullet-0">Signals scattered across analytics, session replays, customer feedback, logs, and agent traces, each in a separate tool</span></li>
+          <li><span contenteditable="true" data-key="bullet-1">Analysts combing the data by hand to decide which opportunity deserves the next sprint</span></li>
+          <li><span contenteditable="true" data-key="bullet-2">Impact proven manually, after the fact, with learnings that rarely carry into the next cycle</span></li>
+          <li><span contenteditable="true" data-key="bullet-3">Coding agents that can ship faster than the roadmap can decide</span></li>
+        </ul>
+      </div>
+
+      <div class="challenge-right">
+        <div class="screenshot-wrap" id="screenshot-wrap">
+          <div class="screenshot-placeholder" id="screenshot-placeholder">
+            <div class="wave-scene">
+              <div class="wave-card">
+                <div class="wave-card-head">
+                  <div class="wave-icon-tile">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M9 3.5v3M3.5 9h3M5 5l2.1 2.1" stroke="#2f4ff2" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 10.5l9.2 3.4-4 1.8-1.8 4-3.4-9.2z" fill="#2f4ff2" stroke="#2f4ff2" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div contenteditable="true" class="wave-card-title" data-key="wave-card-title">Fix invite permission friction</div>
+                  <div class="wave-head-icons">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 13.5V17a2 2 0 002 2h12a2 2 0 002-2v-3.5M4 13.5h4.5l1.5 2h4l1.5-2H20M4 13.5L6.5 6h11L20 13.5" stroke="#3a3f4d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.1" stroke="#3a3f4d" stroke-width="1.7"/><path d="M12 4.2v2M12 17.8v2M4.2 12h2M17.8 12h2M6.5 6.5l1.4 1.4M16.1 16.1l1.4 1.4M17.5 6.5l-1.4 1.4M7.9 16.1l-1.4 1.4" stroke="#3a3f4d" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  </div>
+                </div>
+                <p contenteditable="true" class="wave-card-body" data-key="wave-card-body">Analysis shows a 29% drop in week-one activation after invited users encounter workflow permission errors. Feedback points to confusion around owner editing.</p>
+                <div class="wave-progress"><div class="wave-progress-fill"></div></div>
+                <div class="wave-status"><span class="wave-status-dot"></span><span contenteditable="true" data-key="wave-status-text">CODE&nbsp; CHANGE&nbsp; READY</span></div>
+                <div class="wave-card-foot">
+                  <span contenteditable="true" data-key="wave-foot-text">Last discovery 1 hr. ago</span>
+                  <div class="wave-avatar"></div>
+                </div>
+              </div>
+            </div>
+            <div contenteditable="true" class="wave-caption" data-key="wave-caption">A live opportunity surfaced by Wave, code change ready to review · Amplitude Wave</div>
+          </div>
+          <img class="screenshot-img" id="screenshot-img" src="" alt="" style="display:none;">
+          <div class="img-overlay">
+            <button class="img-overlay-btn" onclick="event.stopPropagation();document.getElementById('upload-screenshot').click()">📷 Replace with image</button>
+            <button class="img-overlay-btn danger" id="remove-screenshot-btn" style="display:none" onclick="event.stopPropagation();removeScreenshot()">✕ Remove image</button>
+          </div>
+          
+        </div>
+      </div>
+
+    </div><!-- /challenge-row -->
+
+    <!-- Body copy -->
+    <p contenteditable="true" class="body-copy" data-key="body-copy">Wave changes the loop. It continuously analyzes your Amplitude data for signals, corroborates evidence across sources, and turns that context into opportunities your teams or agents can approve and ship. We use Wave at Amplitude ourselves to triage bugs, optimize flows, and sharpen our own agents. It is now rolling out to a small group of design partners, and Itaú can be one of them.</p>
+
+    <!-- Features -->
+    <div contenteditable="true" class="features-title" data-key="features-title">How Wave Runs the Loop for Itaú</div>
+    <div class="features-grid">
+
+      <div class="feature">
+        <div class="feature-icon-wrap">
+          <!-- Funnel icon -->
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 6h20l-7 9v7l-6-3v-4L4 6z" stroke="#111" stroke-width="1.6" stroke-linejoin="round" fill="none"></path>
+          </svg>
+        </div>
+        <div class="feature-text">
+          <div contenteditable="true" class="feature-title" data-key="feat1-title">Signals In, Opportunities Out</div>
+          <div contenteditable="true" class="feature-desc" data-key="feat1-desc">Wave maps your user journeys, analyzes key flows with agent swarms, and surfaces the improvement opportunities buried in your data, each one backed by corroborated evidence.</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon-wrap">
+          <!-- AI chat icon -->
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="5" width="18" height="13" rx="3" stroke="#111" stroke-width="1.6"></rect>
+            <path d="M7 19l-3 4v-4" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M23 10l2 2-2 2" stroke="#111" stroke-width="1.4" stroke-linecap="round"></path>
+            <path d="M8 11h8M8 14h5" stroke="#111" stroke-width="1.4" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="feature-text">
+          <div contenteditable="true" class="feature-title" data-key="feat2-title">From Opportunity to Execution</div>
+          <div contenteditable="true" class="feature-desc" data-key="feat2-desc">Approve an opportunity and Wave drafts the spec, then orchestrates the plans, PRs, and experiments through the tools your teams already use, like GitHub, Jira, and Cursor.</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon-wrap">
+          <!-- Experiment icon -->
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 4v10l-5 8h18l-5-8V4" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M8 4h12" stroke="#111" stroke-width="1.6" stroke-linecap="round"></path>
+            <circle cx="17" cy="18" r="2" fill="#111" opacity="0.3"></circle>
+          </svg>
+        </div>
+        <div class="feature-text">
+          <div contenteditable="true" class="feature-title" data-key="feat3-title">Measured, Governed, Compounding</div>
+          <div contenteditable="true" class="feature-desc" data-key="feat3-desc">Wave tracks whether each ship moved the metric and remembers the result. Your teams review and approve every step, with the control a bank demands, and every cycle gets sharper.</div>
+        </div>
+      </div>
+
+    </div><!-- /features-grid -->
+
+  </div><!-- /body -->
+
+  <!-- LOGO STRIP -->
+  <div class="logo-strip">
+    <div contenteditable="true" class="logo-strip-label" data-key="logo-label">Product teams at the world's best companies choose Amplitude</div>
+    <div class="logos-row" id="logos-row">
+      <div class="logo-slot" title="Click to upload logo">
+        <span contenteditable="true" class="logo-slot-text" data-key="logo-0"><br></span>
+        
+      </div>
+      <div class="logo-slot" title="Click to upload logo">
+        <span contenteditable="true" class="logo-slot-text" data-key="logo-1">ATLASSIAN</span>
+        
+      </div>
+      <div class="logo-slot" title="Click to upload logo">
+        <span contenteditable="true" class="logo-slot-text" data-key="logo-2">BURGER KING</span>
+        
+      </div>
+      <div class="logo-slot" title="Click to upload logo">
+        <span contenteditable="true" class="logo-slot-text" data-key="logo-3">NBCUNIVERSAL</span>
+        
+      </div>
+      <div class="logo-slot" title="Click to upload logo">
+        <span contenteditable="true" class="logo-slot-text" data-key="logo-4">SQUARE</span>
+        
+      </div>
+      <div class="logo-slot" title="Click to upload logo">
+        <span contenteditable="true" class="logo-slot-text" data-key="logo-5">RAPPI</span>
+        
+      </div>
+      <div class="logo-slot" title="Click to upload logo">
+        <span contenteditable="true" class="logo-slot-text" data-key="logo-6"><br></span>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-copy">© 2026 Amplitude Inc. Confidential. All Rights Reserved.</div>
+    <div class="ae-block">
+      <div contenteditable="true" class="ae-name" data-key="ae-name">Renato Limao</div>
+      <div contenteditable="true" class="ae-title" data-key="ae-title">Enterprise AE I</div>
+      <div contenteditable="true" class="ae-contact" data-key="ae-contact">renato.limao@amplitude.com</div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+const STORAGE_KEY = 'itau-wave-one-pager-edits';
+
+// ── Persist edits to localStorage on every change ──
+function saveToStorage() {
+  const data = {};
+  document.querySelectorAll('[contenteditable][data-key]').forEach(el => {
+    data[el.dataset.key] = el.innerHTML;
+  });
+  // Also save uploaded image srcs
+  const ssImg = document.getElementById('screenshot-img');
+  if (ssImg && ssImg.src && ssImg.style.display !== 'none') data['__screenshot'] = ssImg.src;
+  const ampLogo = document.getElementById('amp-logo-display');
+  if (ampLogo && ampLogo.src && !ampLogo.src.startsWith('data:image/svg+xml;base64,PHN')) data['__amp-logo'] = ampLogo.src;
+  const partnerLogo = document.getElementById('partner-logo-display').querySelector('img');
+  if (partnerLogo) data['__partner-logo'] = partnerLogo.src;
+  document.querySelectorAll('.logo-slot').forEach((slot, i) => {
+    const img = slot.querySelector('.logo-slot-img');
+    if (img && img.src) data['__logo-' + i] = img.src;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  // Flash saved indicator
+  const btn = document.getElementById('save-status');
+  if (btn) { btn.textContent = '✓ Saved'; setTimeout(() => { btn.textContent = '💾 Save edits'; }, 1500); }
+}
+
+// ── Restore edits from localStorage on load ──
+function restoreFromStorage() {
+  let data;
+  try { data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) { return; }
+  document.querySelectorAll('[contenteditable][data-key]').forEach(el => {
+    if (data[el.dataset.key] !== undefined) el.innerHTML = data[el.dataset.key];
+  });
+  if (data['__screenshot']) {
+    const img = document.getElementById('screenshot-img');
+    img.src = data['__screenshot']; img.style.display = 'block';
+    document.getElementById('screenshot-placeholder').style.display = 'none';
+    const rb = document.getElementById('remove-screenshot-btn'); if (rb) rb.style.display = 'flex';
+  }
+  if (data['__amp-logo']) {
+    document.getElementById('amp-logo-display').src = data['__amp-logo'];
+  }
+  if (data['__partner-logo']) {
+    document.getElementById('partner-logo-display').innerHTML = `<img src="${data['__partner-logo']}" class="partner-logo-img" alt="Partner">`;
+  }
+  document.querySelectorAll('.logo-slot').forEach((slot, i) => {
+    if (data['__logo-' + i]) {
+      const textEl = slot.querySelector('.logo-slot-text');
+      if (textEl) textEl.style.display = 'none';
+      let imgEl = slot.querySelector('.logo-slot-img');
+      if (!imgEl) { imgEl = document.createElement('img'); imgEl.className = 'logo-slot-img'; slot.insertBefore(imgEl, slot.querySelector('.logo-slot-overlay')); }
+      imgEl.src = data['__logo-' + i]; imgEl.style.display = 'block';
+    }
+  });
+}
+
+// ── Reset all edits ──
+function resetEdits() {
+  if (!confirm('Reset all edits back to defaults?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// ── Download HTML with all edits baked in ──
+function saveHTML() {
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.toolbar, input[type=file]').forEach(el => el.remove());
+  clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+  clone.querySelectorAll('.upload-overlay, .img-overlay, .logo-slot-overlay').forEach(el => el.remove());
+  clone.querySelectorAll('[onclick]').forEach(el => el.removeAttribute('onclick'));
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'itau-unibanco-wave-one-pager.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ── Print to PDF ──
+function printPDF() {
+  if (document.activeElement) document.activeElement.blur();
+  setTimeout(() => window.print(), 150);
+}
+
+// ── Image uploads ──
+function readFile(file, cb) {
+  const r = new FileReader();
+  r.onload = e => cb(e.target.result);
+  r.readAsDataURL(file);
+}
+
+// Amplitude logo
+document.getElementById('upload-amp-logo')?.addEventListener('change', function() {
+  if (!this.files[0]) return;
+  readFile(this.files[0], url => {
+    const d = document.getElementById('amp-logo-display');
+    d.src = url;
+    saveToStorage();
+  });
+  this.value = '';
+});
+
+// Partner logo
+document.getElementById('upload-partner-logo')?.addEventListener('change', function() {
+  if (!this.files[0]) return;
+  readFile(this.files[0], url => {
+    const d = document.getElementById('partner-logo-display');
+    d.innerHTML = `<img src="${url}" class="partner-logo-img" alt="Partner">`;
+  });
+  this.value = '';
+});
+
+// Screenshot
+document.getElementById('upload-screenshot')?.addEventListener('change', function() {
+  if (!this.files[0]) return;
+  readFile(this.files[0], url => {
+    const img = document.getElementById('screenshot-img');
+    const placeholder = document.getElementById('screenshot-placeholder');
+    const removeBtn = document.getElementById('remove-screenshot-btn');
+    img.src = url;
+    img.style.display = 'block';
+    placeholder.style.display = 'none';
+    removeBtn.style.display = 'flex';
+  });
+  this.value = '';
+});
+
+function removeScreenshot() {
+  document.getElementById('screenshot-img').style.display = 'none';
+  document.getElementById('screenshot-img').src = '';
+  document.getElementById('screenshot-placeholder').style.display = 'block';
+  document.getElementById('remove-screenshot-btn').style.display = 'none';
+}
+
+// Auto-save on any text edit
+document.addEventListener('input', saveToStorage);
+
+// Restore saved edits (script is at bottom of body, DOM already ready)
+restoreFromStorage();
+
+// Customer logos
+function triggerLogoUpload(idx) {
+  document.getElementById('upload-logo-' + idx).click();
+}
+for (let i = 0; i < 7; i++) {
+  (function(idx) {
+    document.getElementById('upload-logo-' + idx).addEventListener('change', function() {
+      if (!this.files[0]) return;
+      readFile(this.files[0], url => {
+        const slots = document.querySelectorAll('.logo-slot');
+        const slot = slots[idx];
+        // Replace text with image
+        const textEl = slot.querySelector('.logo-slot-text');
+        if (textEl) textEl.style.display = 'none';
+        let imgEl = slot.querySelector('.logo-slot-img');
+        if (!imgEl) {
+          imgEl = document.createElement('img');
+          imgEl.className = 'logo-slot-img';
+          slot.insertBefore(imgEl, slot.querySelector('.logo-slot-overlay'));
+        }
+        imgEl.src = url;
+        imgEl.style.display = 'block';
+      });
+      this.value = '';
+    });
+  })(i);
+}
+</script>
+
+
+</body></html>
